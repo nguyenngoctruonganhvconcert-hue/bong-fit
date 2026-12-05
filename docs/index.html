@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bông Fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, soft and cheerful, like a pocket pet that cheers you on
+   IDEA a pastel desktop: each screen is a little rounded window with a title bar; daily quests turn the plan into a game
+   PICTURE Bông, a pale-yellow bunny with pink cheeks and big eyes, who levels up and wears unlocked outfits
+   COLOUR sky blue ground with clouds, navy ink, blue outlines, pink, mint and sun accents
+   TYPE Baloo 2 800 for titles and numbers + Be Vietnam Pro for text
+   LAYOUT one phone-width column of windows, bottom tab bar; same column centred on laptops */
+:root{color-scheme:light dark;--sky:light-dark(#cbe0ff,#10173a);--sky2:light-dark(#eef4ff,#1a2352);--win:light-dark(#f4f8ff,#1a2350);--card:light-dark(#ffffff,#222c5e);--face:light-dark(#d9e6ff,#2d3b7a);--edge:light-dark(#d9e6ff,#2d3b7a);--line:light-dark(#6c8de0,#7d98f2);--tb:light-dark(#c3d8ff,#2a3874);--denim:light-dark(#3d6de2,#86a6ff);--denim2:light-dark(#3d6de2,#5f84e8);--ink:light-dark(#1f2e6a,#eaf0ff);--mute:light-dark(#56669f,#aab7e6);--pink:light-dark(#ff76a8,#ff93bd);--mint:light-dark(#2fa98f,#5fd3b8);--sun:light-dark(#f5b82e,#ffd56b);--coral:light-dark(#e8574c,#ff7d73);--bunBody:#fff1bf;--bunLine:#3a3f6e;--bunEar:#ffc9d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 120px max(14px,env(safe-area-inset-left))}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+h1,h2,.num,.pix{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+.px{display:inline-block;vertical-align:middle;line-height:0}
+.px svg{display:block}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.win{background:var(--win);border:2px solid var(--line);border-radius:20px;box-shadow:0 5px 0 color-mix(in srgb,var(--line) 35%,transparent);overflow:hidden;margin-bottom:18px}
+.tb{display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(var(--tb),var(--win));border-bottom:2px solid var(--line);color:var(--ink)}
+.tb b{font:800 23px/1 "Baloo 2",sans-serif;flex:1}
+.ctl{display:flex;gap:4px}
+.ctl i{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;font:700 12px/1 system-ui;color:var(--line);font-style:normal}
+.wc{padding:14px;display:grid;gap:14px}
+.card{background:var(--card);border:2px solid var(--edge);border-radius:18px;padding:14px;position:relative}
+button,.btn{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within,.snap:focus-within,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:active,.btn:active{transform:translateY(1px)}
+[aria-pressed=true]{background:var(--face)}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:linear-gradient(var(--denim),color-mix(in srgb,var(--denim) 80%,#000));color:#fff;border-color:color-mix(in srgb,var(--denim) 70%,#000)}
+.gold{background:linear-gradient(#ffe48a,var(--sun));color:#4a3300;border-color:#d39a12}
+.wide{width:100%;min-height:52px;font-size:17px}
+.icon{width:44px;padding:0;font-size:18px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:12px;min-height:46px;padding:0 12px;width:100%}
+input:focus,select:focus{border-color:var(--line)}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:40px;padding:0 10px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bun{display:block;overflow:visible}
+.xpbar{height:14px;border:2px solid var(--edge);border-radius:99px;overflow:hidden;background:var(--win)}
+.xpbar i{display:block;height:100%;background:var(--c,var(--denim));border-radius:99px;transition:width .6s}
+.pbar{height:10px;border:2px solid var(--edge);border-radius:99px;overflow:hidden;background:var(--win)}
+.pbar i{display:block;height:100%;background:var(--denim);border-radius:99px;transition:width .6s}
+.splash{min-height:80vh;display:grid;place-content:center;text-align:center;gap:14px}
+.logo{font:800 clamp(52px,14vw,72px)/.95 "Baloo 2",sans-serif;color:#fff;-webkit-text-stroke:3px var(--bunLine);paint-order:stroke fill;text-shadow:0 4px 0 var(--line)}
+.load{width:220px;margin:0 auto;height:18px}
+.load i{width:40%;background:repeating-linear-gradient(-45deg,var(--denim) 0 8px,color-mix(in srgb,var(--denim) 60%,#fff) 8px 16px);animation:ld 1.6s ease-in-out infinite alternate}
+@keyframes ld{to{width:95%}}
+.pform{display:grid;gap:12px}
+.prev{background:var(--face);border-radius:14px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.prev b{color:var(--ink)}
+.warn{color:var(--coral);font-weight:700}
+.hello{display:flex;align-items:center;gap:12px}
+.avatar{width:66px;height:66px;border-radius:50%;border:2px solid var(--line);background:var(--face);flex:none;overflow:hidden;display:grid;place-items:end center}
+.hello h1{font-size:28px}
+.lvrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.badge{background:var(--denim2);color:#fff;border-radius:99px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.wcard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+.wcard>div+div{border-left:2px dashed var(--edge);padding-left:14px}
+.num{font-size:clamp(40px,11vw,52px);white-space:nowrap}
+.num small{font-size:.42em;margin-left:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,var(--card));border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.peek{position:absolute;right:12px;top:-50px;width:96px}
+.quest{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:2px dashed var(--edge)}
+.quest:first-of-type{border-top:0}
+.qi{width:36px;height:36px;border-radius:50%;background:var(--face);display:grid;place-items:center}
+.quest b{display:block;font-size:15px}
+.quest .pbar{height:8px;margin-top:4px}
+.quest button{min-height:38px;padding:0 12px;font-size:15px}
+.quest .claimed{color:var(--mint);font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:var(--mute)}
+.dot{width:34px;height:34px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;background:var(--card)}
+.dot.ok{background:var(--mint);border-color:color-mix(in srgb,var(--mint) 70%,#000)}
+.dot.today{outline:3px solid var(--sun);outline-offset:1px}
+.cheer{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:end;gap:6px}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;text-align:center;font-weight:700;position:relative;margin-bottom:24px}
+.bubble::after{content:"";position:absolute;right:-12px;bottom:14px;border:10px solid transparent;border-left-color:var(--line)}
+.snap{display:flex;gap:12px;align-items:center;background:linear-gradient(var(--denim),color-mix(in srgb,var(--denim) 80%,#000));color:#fff;border-radius:20px;padding:14px 16px;cursor:pointer;border:2px solid color-mix(in srgb,var(--denim) 70%,#000);box-shadow:0 4px 0 color-mix(in srgb,var(--denim) 40%,transparent)}
+.snap .cam{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.snap strong{display:block;font:800 21px/1.1 "Baloo 2",sans-serif}
+.snap span{font-size:14px;opacity:.92}
+.ringc{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px;align-items:center}
+.ring{position:relative;width:116px;height:116px}
+.ring svg{position:absolute;inset:0}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}
+.macros b{display:block;font-size:15px;white-space:nowrap}
+.alt{display:flex;gap:8px}
+.alt input{flex:1}
+.review{border-color:var(--pink)}
+.rv-head{display:flex;gap:12px;align-items:center}
+.rv-head img{width:70px;height:70px;border-radius:14px;object-fit:cover;flex:none;border:2px solid var(--edge)}
+.items{display:grid;gap:8px;margin:12px 0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 4.8em 5.4em 40px;gap:6px;align-items:center}
+.it input{padding:0 8px;min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 12px;font-size:14px}
+.meal{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center}
+.th{width:54px;height:54px;border-radius:50%;border:2px solid var(--edge);object-fit:cover;background:var(--face);display:grid;place-items:center}
+.meal p{margin:0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meal .k{font-weight:700;white-space:nowrap;text-align:right}
+.meal .k button{display:flex;margin:4px 0 0 auto;min-height:30px;padding:0 10px;font-size:12px;border-width:1.5px}
+.list{display:grid;gap:10px}
+.empty{color:var(--mute);text-align:center}
+.water{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.water button{padding:0;border:0;background:none;min-height:46px;border-radius:12px}
+.datenav{display:flex;align-items:center;gap:6px}
+.datenav b{flex:1;text-align:center;font:800 20px "Baloo 2",sans-serif}
+.ex{display:grid;grid-template-columns:58px minmax(0,1fr) 48px;gap:12px;align-items:center}
+.mini{width:58px;height:58px;border-radius:16px;background:var(--face);display:grid;place-items:end center;overflow:hidden}
+.ex b{display:block}
+.play{width:46px;height:46px;padding:0;border-radius:50%}
+.timer{text-align:center;border-color:var(--sun)}
+.clock{font-size:clamp(48px,14vw,64px);margin:6px 0;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Be Vietnam Pro",sans-serif;fill:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.tiles .card{padding:10px 6px;display:grid;justify-items:center;gap:2px}
+.tiles b{font:800 24px/1.1 "Baloo 2",sans-serif;white-space:nowrap}
+.tiles span{font-size:13px;color:var(--mute)}
+.day{display:grid;grid-template-columns:4.4em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:13px}
+.track{position:relative;height:14px;background:var(--win);border-radius:99px}
+.track i{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:var(--mint)}
+.track i.over{background:var(--coral)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.day b{text-align:right;white-space:nowrap}
+.prof{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center}
+.prof .avatar{width:100px;height:100px}
+.wardrobe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wardrobe button{flex-direction:column;gap:2px;padding:6px 4px 8px;min-height:0;border-radius:16px;font-size:12px;font-weight:500;line-height:1.2;text-align:center}
+.wardrobe svg.bun{width:100%;max-width:70px;height:auto}
+.wardrobe .lock{opacity:.6}
+.wardrobe .lock svg.bun{filter:grayscale(1) opacity(.6)}
+.menu details{border-top:2px solid var(--edge)}
+.menu details:first-child{border-top:0}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);transition:transform .2s}
+.menu details[open] summary::after{transform:rotate(90deg)}
+.menu .in{padding:4px 0 14px}
+.tabs{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:0;width:min(540px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--win);border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;color:var(--mute);text-decoration:none;border-radius:14px;min-height:54px;font-weight:500}
+.tabs a[aria-current=page]{background:var(--face);color:var(--ink);font-weight:700}
+.toast{position:fixed;z-index:9;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--win);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+.toast button{min-height:34px;background:var(--win);color:var(--ink);border:0}
+.toast.lv{background:linear-gradient(#fff3b0,var(--sun));color:#4a3300;flex-direction:column;text-align:center;gap:4px;padding:14px 18px;border:2px solid #d39a12}
+.toast.lv .pix{font-size:22px}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.hop{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.spin,.hop,.load i{animation:none}.pbar i,.xpbar i{transition:none}}
+[hidden]{display:none!important}
+@media(max-width:400px){.it{grid-template-columns:minmax(0,1fr) 4.2em 4.8em 38px}.cheer{grid-template-columns:minmax(0,1fr) 86px}.ringc{grid-template-columns:minmax(0,1fr) 100px}.ring{width:100px;height:100px}.wardrobe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg class="sky" id="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bun" viewBox="0 0 120 110">
+    <ellipse cx="60" cy="105" rx="40" ry="4.5" fill="#2c5a9c" opacity=".18"/>
+    <path d="M36 56 C26 32 28 6 40 5 C52 4 54 30 52 56Z" fill="var(--bunBody)" stroke="var(--bunLine)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 48 C35 32 36 15 41 12 C46 13 47 32 47 48Z" fill="var(--bunEar)"/>
+    <path d="M68 54 C67 30 77 11 91 12 C103 14 99 29 86 35 C80 39 80 47 80 56Z" fill="var(--bunBody)" stroke="var(--bunLine)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M74 46 C74 32 81 20 89 19 C95 20 91 27 83 32 C79 35 78 41 78 46Z" fill="var(--bunEar)"/>
+    <path d="M14 87 C14 59 35 45 60 45 C86 45 106 59 106 87 C106 101 91 104 60 104 C29 104 14 101 14 87Z" fill="var(--bunBody)" stroke="var(--bunLine)" stroke-width="3"/>
+    <ellipse cx="44" cy="74" rx="8.5" ry="10" fill="var(--bunLine)"/><ellipse cx="76" cy="74" rx="8.5" ry="10" fill="var(--bunLine)"/>
+    <ellipse cx="44" cy="78" rx="5.5" ry="4" fill="#6b5a8a"/><ellipse cx="76" cy="78" rx="5.5" ry="4" fill="#6b5a8a"/>
+    <circle cx="47" cy="70" r="3.4" fill="#fff"/><circle cx="79" cy="70" r="3.4" fill="#fff"/><circle cx="41.5" cy="78.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="78.5" r="1.6" fill="#fff"/>
+    <ellipse cx="29" cy="88" rx="9" ry="5.2" fill="#ff8fae" opacity=".95"/><ellipse cx="91" cy="88" rx="9" ry="5.2" fill="#ff8fae" opacity=".95"/>
+    <path d="M25 87 l3 -2 M30 87 l3 -2 M87 87 l3 -2 M92 87 l3 -2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+    <path d="M54 88 q3 4 6 0 q3 4 6 0" fill="none" stroke="var(--bunLine)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="45" cy="101" rx="8" ry="4.5" fill="var(--bunBody)" stroke="var(--bunLine)" stroke-width="2.5"/><ellipse cx="75" cy="101" rx="8" ry="4.5" fill="var(--bunBody)" stroke="var(--bunLine)" stroke-width="2.5"/>
+  </symbol>
+  <g id="o-none"></g>
+  <g id="o-bow"><path d="M74 51 l-9 -6 v12z M74 51 l9 -6 v12z" fill="#5b8cff" stroke="#4a3a55" stroke-width="1.6" stroke-linejoin="round"/><circle cx="74" cy="51" r="3.2" fill="#ff8fb0" stroke="#4a3a55" stroke-width="1.5"/></g>
+  <g id="o-band"><path d="M17 68 Q60 44 103 68" fill="none" stroke="#2c5a9c" stroke-width="8" stroke-linecap="round"/><path d="M17 68 Q60 44 103 68" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/><path d="M102 67 l11 -7 M102 67 l12 4" stroke="#2c5a9c" stroke-width="5" stroke-linecap="round"/></g>
+  <g id="o-scarf"><path d="M20 92 Q60 106 100 92" fill="none" stroke="#3d6bb5" stroke-width="9" stroke-linecap="round"/><path d="M80 96 l4 14 l9 -2 l-4 -14z" fill="#3d6bb5" stroke="#4a3a55" stroke-width="1.5"/><path d="M28 94 l2 3 M44 99 l2 3 M60 100 l1 3 M76 98 l-1 3" stroke="#a9d1f7" stroke-width="2"/></g>
+  <g id="o-flower"><g transform="translate(36 40)" stroke="#4a3a55" stroke-width="1.2"><circle cx="0" cy="-6" r="4.5" fill="#ff9fc0"/><circle cx="5.7" cy="-1.8" r="4.5" fill="#ff9fc0"/><circle cx="3.5" cy="4.8" r="4.5" fill="#ff9fc0"/><circle cx="-3.5" cy="4.8" r="4.5" fill="#ff9fc0"/><circle cx="-5.7" cy="-1.8" r="4.5" fill="#ff9fc0"/><circle r="3.2" fill="#ffd35e"/></g></g>
+  <g id="o-beanie"><path d="M27 60 Q60 26 93 60 Z" fill="#3d6bb5" stroke="#4a3a55" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 60 h70 v7 h-70z" fill="#a9d1f7" stroke="#4a3a55" stroke-width="2.5" rx="3"/><circle cx="60" cy="34" r="6" fill="#fff" stroke="#4a3a55" stroke-width="2"/></g>
+  <g id="o-glasses" fill="none" stroke="#4a3a55" stroke-width="2.6"><circle cx="44" cy="74" r="12.5" fill="#ffffff" fill-opacity=".2"/><circle cx="76" cy="74" r="12.5" fill="#ffffff" fill-opacity=".2"/><path d="M56.5 72 q3.5 -3 7 0 M31.5 72 l-10 -3 M88.5 72 l10 -3"/></g>
+  <g id="o-star"><path d="M60 88 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.8 -7 3.8 1.5 -7.5 -5.5 -5 7.5 -1z" fill="#ffd35e" stroke="#4a3a55" stroke-width="1.8" stroke-linejoin="round"/></g>
+  <g id="o-crown"><path d="M42 50 l4 -16 9 9 5 -14 5 14 9 -9 4 16z" fill="#ffd35e" stroke="#4a3a55" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="43" r="2.6" fill="#ff7aa6"/><circle cx="48" cy="45" r="2" fill="#5b8cff"/><circle cx="72" cy="45" r="2" fill="#5b8cff"/></g>
+  <g id="wear"></g>
+  <symbol id="drop" viewBox="0 0 30 40"><path d="M15 3 C22 14 27 21 27 27 A12 12 0 0 1 3 27 C3 21 8 14 15 3Z"/></symbol>
+</defs></svg>
+<input type="file" id="photo" class="vh" accept="image/*" capture="environment" tabindex="-1">
+<input type="file" id="photoLib" class="vh" accept="image/*" tabindex="-1">
+
+<div class="app">
+  <section id="splash" class="splash">
+    <div class="logo">Bông<br>Fit</div>
+    <p class="pix mute" style="margin:0;font-size:16px">từng bước nhỏ, thay đổi lớn ♡</p>
+    <svg class="bun hop" viewBox="0 0 120 110" width="180" style="margin:0 auto"><use href="#bun"/><use href="#wear"/></svg>
+    <div class="xpbar load"><i></i></div><p class="pix mute" id="splashMsg" style="margin:0;font-size:16px">Đang tải…</p>
+  </section>
+
+  <section id="login" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="heart"></i><b>Bông Fit</b><span class="ctl" aria-hidden="true"><i>–</i><i>□</i><i>×</i></span></div>
+      <div class="wc" style="text-align:center;justify-items:center">
+        <svg class="bun hop" viewBox="0 0 120 110" width="170"><use href="#bun"/><use href="#wear"/></svg>
+        <h1 style="font-size:34px">Giảm cân vui như chơi game</h1>
+        <p class="mute" style="margin:0;max-width:30em">Chụp bữa ăn để AI tính calo, làm nhiệm vụ mỗi ngày để nhận XP, lên level và mở khóa đồ mới cho Bông.</p>
+        <button class="pri wide" id="loginBtn" style="max-width:340px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5zm23.5 15c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5zM10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1zM24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Đăng nhập bằng Google</button>
+        <p class="small" id="loginMsg" style="margin:0;color:var(--coral)"></p>
+        <p class="small mute" style="margin:0;max-width:30em">Dữ liệu của bạn (cân nặng, bữa ăn, ảnh thu nhỏ) chỉ mình bạn xem được và có thể xoá bất cứ lúc nào trong tab Của tôi. Ảnh bữa ăn được gửi tới Google Gemini để phân tích.</p>
+      </div></div>
+  </section>
+
+  <section id="onb" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="heart" ></i><b>Chào bạn mới</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="wc">
+        <div class="hello"><div class="avatar"><svg class="bun" viewBox="0 0 120 110" width="64"><use href="#bun"/><use href="#wear"/></svg></div><div><h1>Mình là Bông</h1><p class="mute small" style="margin:2px 0 0">Cho Bông biết vài con số để tính ngân sách calo riêng cho bạn nhé. Sửa lại được bất cứ lúc nào.</p></div></div>
+        <form class="pform" id="pfOnb"></form>
+      </div></div>
+  </section>
+
+  <section id="home" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="home" ></i><b>Bông Fit</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div><div class="wc">
+      <div class="hello"><div class="avatar"><svg class="bun" viewBox="0 0 120 110" width="64"><use href="#bun"/><use href="#wear"/></svg></div><div style="flex:1"><span class="mute">Xin chào,</span><h1 id="hName">bạn</h1>
+        <div class="lvrow"><span class="badge pix" id="hLv">LV.1</span><div class="xpbar"><i id="hXp" style="width:0"></i></div></div><span class="pix mute" style="font-size:13px" id="hXpT">0/300 XP</span></div></div>
+      <div class="card" style="margin-top:40px">
+        <svg class="peek bun" viewBox="0 0 120 64" aria-hidden="true"><svg viewBox="0 0 120 110" width="120" height="110"><use href="#bun"/><use href="#wear"/></svg></svg>
+        <div class="wcard"><div><span class="mute small">Cân nặng hiện tại</span><div class="num" id="hW">–</div><span class="chip" id="hChip"></span></div>
+        <div><span class="mute small">Mục tiêu</span><div class="num" style="font-size:clamp(30px,8vw,38px)" id="hG">–</div><span class="small mute" id="hLeft"></span></div></div>
+        <form class="alt" id="wForm" style="margin-top:12px"><input id="wIn" type="number" step="0.1" inputmode="decimal" placeholder="Cân hôm nay (kg)" aria-label="Cân nặng hôm nay"><button class="pri" type="submit">Lưu</button></form>
+      </div>
+      <div class="card"><div class="row" style="margin-bottom:4px"><b>Nhiệm vụ hôm nay</b><span class="pix mute" style="font-size:13px" id="qSum"></span></div><div id="quests"></div></div>
+      <div class="card"><div class="row" style="margin-bottom:10px"><b>Hành trình tuần này</b><span class="mute small" id="hWeekN"></span></div><div class="week" id="hWeek"></div></div>
+      <div class="cheer"><div class="bubble" id="hCheer">Cố lên nhé!</div><svg class="bun hop" viewBox="0 0 120 110"><use href="#bun"/><use href="#wear"/></svg></div>
+      <label class="snap" for="photo"><span class="cam"><i class="px" data-px="cam" data-c="#fff" data-s="30"></i></span><div><strong>Chụp bữa ăn</strong><span>AI nhận diện món và tính calo</span></div></label>
+    </div></div>
+  </section>
+
+  <section id="menu" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="fork" ></i><b>Thực đơn</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="wc">
+        <div class="datenav"><button class="icon" id="prev" aria-label="Ngày trước">◀</button><b id="dateLbl">Hôm nay</b><button class="icon" id="next" aria-label="Ngày sau">▶</button></div>
+        <div class="card"><div class="ringc"><div><b><i class="px" data-px="flame" data-c="var(--coral)"></i> Calories hôm nay</b><div class="num" style="font-size:clamp(36px,10vw,46px)" id="mK">0</div><span class="mute small" id="mKT"></span></div>
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--face)" stroke-width="14"/><circle id="arc" cx="60" cy="60" r="48" fill="none" stroke="var(--denim)" stroke-width="14" transform="rotate(-90 60 60)" stroke-dasharray="0 302" style="transition:stroke-dasharray .7s"/><circle cx="60" cy="60" r="41" fill="none" stroke="var(--edge)" stroke-width="1"/></svg><b class="pix" id="mPct">0%</b></div></div>
+          <div class="macros" id="macros" style="margin-top:10px"></div></div>
+        <label class="snap" for="photo"><span class="cam" id="camIco"></span><div><strong id="snapT">Chụp bữa ăn</strong><span id="snapS">AI nhận diện món và tính calo</span></div></label>
+        <label class="btn" for="photoLib">Chọn ảnh có sẵn trong máy</label>
+        <form class="alt" id="txtForm"><input id="txt" placeholder="Hoặc gõ: 1 tô phở bò tái…" autocomplete="off" aria-label="Mô tả món ăn"><button type="submit">AI tính</button></form>
+        <p class="small" id="aiNote" hidden style="margin:0"></p>
+        <div class="card review" id="review" hidden></div>
+        <div class="list" id="meals"></div>
+        <form class="alt" id="manForm"><input id="manName" placeholder="Thêm tay: tên món" autocomplete="off" aria-label="Tên món"><input id="manK" type="number" inputmode="numeric" placeholder="kcal" style="max-width:5.5em" aria-label="kcal"><button type="submit">Thêm</button></form>
+        <div class="card"><div class="row" style="margin-bottom:8px"><b>Uống đủ nước nhé</b><span class="mute small" id="wtN"></span></div><div class="water" id="water"></div></div>
+      </div></div>
+  </section>
+
+  <section id="workout" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="dumb" ></i><b>Tập luyện</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="wc">
+        <div class="cheer"><div class="bubble">Cố lên nào! Tập đủ 15 phút là xong nhiệm vụ ♡</div><svg class="bun hop" viewBox="0 0 120 110"><use href="#bun"/><use href="#o-band"/></svg></div>
+        <div class="card timer" id="timer" hidden></div>
+        <b>Bài tập gợi ý</b>
+        <div class="list" id="exList"></div>
+        <form class="alt" id="exForm"><input id="exName" placeholder="Bài tự tập (vd: đạp xe)" autocomplete="off" aria-label="Tên bài tập"><input id="exMin" type="number" inputmode="numeric" placeholder="phút" style="max-width:5em" aria-label="Số phút"><button type="submit">Ghi</button></form>
+        <div class="card"><b>Hôm nay đã tập</b><div class="list" id="exDone" style="margin-top:8px"></div></div>
+      </div></div>
+  </section>
+
+  <section id="stats" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="chart" ></i><b>Thống kê</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="wc">
+        <div class="seg" id="rangeSeg"><button data-r="7" aria-pressed="true">Tuần này</button><button data-r="30" aria-pressed="false">Tháng này</button><button data-r="all" aria-pressed="false">Tất cả</button></div>
+        <div class="card"><b id="sTitle">Cân nặng (kg)</b><div class="fig"><svg id="wsvg" role="img" aria-label="Biểu đồ cân nặng"></svg></div></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="card"><b>Calo mỗi ngày</b><p class="mute small" style="margin:2px 0 10px">Vạch đen là ngân sách calo.</p><div class="list" id="days" style="gap:6px"></div></div>
+        <div class="cheer"><div class="bubble" id="sCheer">Bạn đang làm tốt lắm đó!</div><svg class="bun" viewBox="0 0 120 110"><use href="#bun"/><use href="#wear"/></svg></div>
+      </div></div>
+  </section>
+
+  <section id="me" hidden>
+    <div class="win"><div class="tb"><i class="px" data-px="star" ></i><b>Của tôi</b><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="wc">
+        <div class="card"><div class="prof"><div class="avatar"><svg class="bun" viewBox="0 0 120 110" width="98"><use href="#bun"/><use href="#wear"/></svg></div><div><h2 style="font-size:28px" id="meName">Bạn</h2><p class="mute small" style="margin:2px 0 0" id="meSub"></p></div></div>
+          <div class="lvrow" style="margin-top:12px"><span class="badge pix" id="lvN">LV.1</span><div class="xpbar"><i id="lvBar" style="width:0;--c:var(--sun)"></i></div></div>
+          <div class="row" style="margin-top:4px"><span class="pix mute" style="font-size:13px" id="lvXp">0/300 XP</span><span class="small mute" id="lvNext"></span></div></div>
+        <div class="card"><b>Tủ đồ của Bông</b><p class="mute small" style="margin:2px 0 10px">Lên level để mở khóa outfit mới. Chạm để mặc.</p><div class="wardrobe" id="wardrobe"></div></div>
+        <div class="card menu">
+          <details id="dGoal"><summary><i class="px" data-px="heart" data-c="var(--pink)"></i> Mục tiêu &amp; thông tin cơ thể</summary><div class="in"><form class="pform" id="pfMe"></form></div></details>
+          <details><summary><i class="px" data-px="flame" data-c="var(--coral)"></i> Cách tính calo</summary><div class="in small" id="calcBox"></div></details>
+          <details><summary><i class="px" data-px="drop" data-c="var(--denim)"></i> Dữ liệu &amp; quyền riêng tư</summary><div class="in small" id="store">
+            <p style="margin:0 0 8px">App lưu: thông tin cơ thể bạn nhập, các lần cân, bữa ăn (kèm ảnh thu nhỏ 160px), nước uống, buổi tập và XP. Dữ liệu nằm trong Firebase (Google), gắn với tài khoản Google của bạn. Chỉ bạn đọc và sửa được, kể cả chủ app cũng không xem qua giao diện app.</p>
+            <p style="margin:0 0 8px">Khi bạn dùng AI, ảnh bữa ăn (bản thu nhỏ 1280px) hoặc mô tả được gửi tới Google Gemini để phân tích. App không lưu ảnh gốc. Mỗi người được dùng AI một số lượt mỗi ngày.</p>
+            <p style="margin:0 0 12px">Con số calo chỉ để tham khảo, không thay thế lời khuyên của bác sĩ hay chuyên gia dinh dưỡng.</p>
+            <div class="row"><button type="button" id="logoutBtn">Đăng xuất</button><button type="button" id="delBtn" style="border-color:var(--coral);color:var(--coral)">Xoá toàn bộ dữ liệu của tôi</button></div>
+          </div></details>
+        </div>
+      </div></div>
+  </section>
+</div>
+
+<nav class="tabs" id="tabs" hidden aria-label="Điều hướng">
+  <a href="#home"><i class="px" data-px="home" data-s="22"></i>Trang chủ</a>
+  <a href="#menu"><i class="px" data-px="fork" data-s="22"></i>Thực đơn</a>
+  <a href="#workout"><i class="px" data-px="dumb" data-s="22"></i>Tập luyện</a>
+  <a href="#stats"><i class="px" data-px="chart" data-s="22"></i>Thống kê</a>
+  <a href="#me"><i class="px" data-px="star" data-s="22"></i>Của tôi</a>
+</nav>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastB">Hoàn tác</button></div>
+
+<script type="module">
+import { firebaseConfig, RECAPTCHA_KEY, GEMINI_MODEL, DAILY_AI_LIMIT } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getFirestore, doc, collection, query, orderBy, limit, onSnapshot, setDoc, getDoc, getDocs, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Math.round(n).toLocaleString('vi-VN');
+const kf=n=>(Math.round(n*10)/10).toLocaleString('vi-VN');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const DAYN=['CN','T2','T3','T4','T5','T6','T7'];
+const fmtD=k=>{const d=parse(k);return DAYN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+
+/* ---------- pixel icons ---------- */
+const PX={
+home:["....##....","...####...","..######..",".########.","##########",".##....##.",".##.##.##.",".##.##.##.",".########."],
+fork:["#.#.#...#.","#.#.#..##.","#.#.#..##.","#####..##.",".###...##.","..#....##.","..#.....#.","..#.....#.","..#.....#."],
+dumb:["##......##","##......##","###....###","##########","##########","###....###","##......##","##......##"],
+chart:["........##","........##",".....##.##",".....##.##","..##.##.##","..##.##.##","..##.##.##","##########"],
+star:["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##."],
+heart:[".##...##.","####.####","#########","#########",".#######.","..#####..","...###...","....#...."],
+drop:["...##...","...##...","..####..",".######.","########","########","########",".######.","..####.."],
+flame:["...#....","...##...","..###...","..####.#",".######.","########","###..###","###..###",".######."],
+check:["........#",".......##","#.....##.","##...##..",".##.##...","..###....","...#....."],
+lock:["..####..",".#....#.",".#....#.","########","###..###","###..###","########"],
+cam:["...###....","##########","#........#","#..####..#","#.##..##.#","#.##..##.#","#..####..#","##########"],
+cloud:["......####......","....########....","...##########...",".##############.","################","################",".##############."],
+spark:["..#..","..#..","#####","..#..","..#.."]
+};
+function px(n,c,s){const r=PX[n];if(!r)return'';const w=r[0].length,h=r.length;let d='';r.forEach((row,y)=>{let x=0;while(x<w){if(row[x]==='#'){let e=x;while(e<w&&row[e]==='#')e++;d+='M'+x+' '+y+'h'+(e-x)+'v1h-'+(e-x)+'z';x=e}else x++}});
+  const sz=s||18;return '<svg width="'+sz+'" height="'+Math.round(sz*h/w)+'" viewBox="0 0 '+w+' '+h+'" shape-rendering="crispEdges" aria-hidden="true"><path d="'+d+'" fill="'+(c||'currentColor')+'"/></svg>'}
+function paintPx(root){for(const el of (root||document).querySelectorAll('i.px[data-px]'))el.innerHTML=px(el.dataset.px,el.dataset.c,+el.dataset.s||0)}
+paintPx();
+{let s='',seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ const cl='<circle cx="0" cy="0" r="18"/><circle cx="22" cy="-8" r="22"/><circle cx="46" cy="2" r="16"/><rect x="-6" y="0" width="58" height="16" rx="8"/>';
+ for(let i=0;i<6;i++)s+='<g fill="#fff" opacity=".55" transform="translate('+Math.round(r()*340)+' '+Math.round(70+i*125+r()*40)+') scale('+(0.9+r()*0.5).toFixed(2)+')">'+cl+'</g>';
+ const sd='M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9Z';
+ for(let i=0;i<9;i++)s+='<path d="'+sd+'" fill="#fff" opacity=".85" transform="translate('+Math.round(r()*390)+' '+Math.round(r()*790)+') scale('+(0.7+r()*0.6).toFixed(2)+')"/>';
+ $('sky').innerHTML=s}
+
+/* ---------- state ---------- */
+const DEF={name:'',sex:'f',age:25,height:'',startWeight:'',goalWeight:'',activity:1.375,pace:0.5,startDate:today(),saved:false,xp:0,outfit:'bow'};
+const S={profile:null,weights:[],days:{}};
+let loaded=false,splashDone=false,view=today(),draft=null,lastDel=null,range=7,timer=null,tid=null;
+const P=()=>Object.assign({},DEF,S.profile||{});
+const sortedW=()=>[...S.weights].sort((a,b)=>a.d<b.d?-1:1);
+const curW=()=>{const w=sortedW();return w.length?w[w.length-1].kg:(+P().startWeight||0)};
+function calc(p,w){const bmr=10*w+6.25*p.height-5*p.age+(p.sex==='m'?5:-161);const tdee=bmr*p.activity;const lose=w>p.goalWeight;const def=lose?p.pace*1100:0;const raw=tdee-def;const floor=p.sex==='m'?1500:1200;const target=Math.max(floor,Math.round(raw/10)*10);const protein=Math.round(1.6*Math.min(w,p.goalWeight));const fat=Math.round(target*.28/9);return{bmr,tdee,def,raw,floor,target,protein,fat,carb:Math.max(0,Math.round((target-protein*4-fat*9)/4))}}
+const plan=()=>calc(P(),curW());
+const blank=k=>({d:k,meals:[],water:0,workouts:[],quests:[]});
+const dayOf=k=>Object.assign(blank(k),S.days[k]||{});
+const sumMeals=ms=>ms.reduce((a,m)=>{for(const it of m.items){a.k+=+it.kcal||0;a.p+=+it.p||0;a.c+=+it.c||0;a.f+=+it.f||0}return a},{k:0,p:0,c:0,f:0});
+const exMinOf=d=>d.workouts.reduce((a,x)=>a+(+x.min||0),0);
+
+/* ---------- game ---------- */
+const LV_XP=300;
+const lvOf=xp=>Math.floor(Math.max(0,xp)/LV_XP)+1;
+const OUTFITS=[{id:'none',n:'Không đồ',lv:1},{id:'bow',n:'Nơ xanh',lv:1},{id:'band',n:'Băng đô thể thao',lv:2},{id:'scarf',n:'Khăn denim',lv:3},{id:'flower',n:'Hoa cài tai',lv:4},{id:'beanie',n:'Mũ len',lv:5},{id:'glasses',n:'Kính tròn',lv:6},{id:'star',n:'Huy hiệu sao',lv:8},{id:'crown',n:'Vương miện',lv:10}];
+const QUESTS=[
+ {id:'weigh',n:'Cân nặng hôm nay',xp:20,ic:'heart',c:'var(--pink)',p:d=>[S.weights.some(w=>w.d===d.d)?1:0,1]},
+ {id:'meals',n:'Ghi lại 3 bữa ăn',xp:30,ic:'fork',c:'var(--denim)',p:d=>[Math.min(3,d.meals.length),3]},
+ {id:'budget',n:'Ăn trong ngân sách calo',xp:30,ic:'flame',c:'var(--coral)',p:d=>{const k=sumMeals(d.meals).k,t=plan().target;return[d.meals.length>=2&&k<=t?1:0,1]},hint:d=>d.meals.length<2?'cần ghi ít nhất 2 bữa':nf(sumMeals(d.meals).k)+'/'+nf(plan().target)+' kcal'},
+ {id:'water',n:'Uống đủ 8 ly nước',xp:20,ic:'drop',c:'var(--denim)',p:d=>[Math.min(8,d.water||0),8]},
+ {id:'move',n:'Vận động 15 phút',xp:30,ic:'dumb',c:'var(--mint)',p:d=>[Math.min(15,exMinOf(d)),15]}];
+function claim(id){const k=today(),d=dayOf(k),qd=QUESTS.find(x=>x.id===id);if(!qd||d.quests.includes(id))return;const[a,b]=qd.p(d);if(a<b)return;
+  const before=lvOf(P().xp);saveDay(k,{quests:[...d.quests,id]});S.profile=Object.assign({},S.profile,{xp:(P().xp||0)+qd.xp});saveProfile();const after=lvOf(S.profile.xp);
+  if(after>before){const un=OUTFITS.filter(o=>o.lv>before&&o.lv<=after);lvToast(after,un)}else toast('+'+qd.xp+' XP · '+qd.n,false)}
+function lvToast(lv,un){const t=$('toast');t.className='toast lv';$('toastT').innerHTML='<span class="pix" style="font-size:14px">LEVEL UP! LV.'+lv+'</span>'+(un.length?'<span>Mở khóa: <b>'+un.map(o=>esc(o.n)).join(', ')+'</b>. Vào “Của tôi” để mặc cho Bông nhé!</span>':'<span>Bông tự hào về bạn lắm ♡</span>');$('toastB').hidden=true;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;t.className='toast'},6000)}
+
+/* ---------- storage ---------- */
+/* ---------- storage (Firebase) ---------- */
+const CFG_OK=!!(firebaseConfig&&firebaseConfig.apiKey&&!String(firebaseConfig.apiKey).startsWith('DÁN'));
+let fb=null,authed=false,unsubs=[];
+const queues={};
+function q(name,fn){queues[name]=(queues[name]||Promise.resolve()).then(fn).catch(e=>toast(e&&e.code==='permission-denied'?'Không có quyền lưu, thử đăng nhập lại nhé':'Chưa lưu được, kiểm tra mạng rồi thử lại',false));return queues[name]}
+const uref=(...p)=>doc(fb.db,'users',fb.uid,...p);
+function saveDay(k,patch){const d=Object.assign(dayOf(k),patch);S.days[k]=d;render();if(fb&&fb.uid)q('d'+k,()=>setDoc(uref('days',k),d))}
+function saveWeights(){render();if(fb&&fb.uid)q('w',()=>setDoc(uref('meta','weights'),{entries:S.weights}))}
+function saveProfile(){render();if(fb&&fb.uid)q('p',()=>setDoc(doc(fb.db,'users',fb.uid),S.profile))}
+function setWeight(kg,d){S.weights=[...S.weights.filter(w=>w.d!==d),{d,kg}].sort((a,b)=>a.d<b.d?-1:1);saveWeights()}
+function done(){loaded=true;route();render()}
+const AI_SCHEMA=Schema.object({properties:{meal_name:Schema.string(),items:Schema.array({items:Schema.object({properties:{name:Schema.string(),grams:Schema.number(),kcal:Schema.number(),protein:Schema.number(),carbs:Schema.number(),fat:Schema.number()}})}),confidence:Schema.string(),note:Schema.string()},optionalProperties:['meal_name','confidence','note']});
+function boot(){
+  if(!CFG_OK){$('splashMsg').textContent='Chưa có cấu hình Firebase. Mở file firebase-config.js và làm theo README nhé.';$('splash').querySelector('.load').hidden=true;return}
+  const app=initializeApp(firebaseConfig);
+  if(RECAPTCHA_KEY&&!String(RECAPTCHA_KEY).startsWith('DÁN')){if(['localhost','127.0.0.1'].includes(location.hostname))self.FIREBASE_APPCHECK_DEBUG_TOKEN=true;initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}
+  const auth=getAuth(app),db=getFirestore(app),ai=getAI(app,{backend:new GoogleAIBackend()});
+  fb={auth,db,uid:null,model:getGenerativeModel(ai,{model:GEMINI_MODEL,generationConfig:{responseMimeType:'application/json',responseSchema:AI_SCHEMA}})};
+  getRedirectResult(auth).catch(e=>loginMsg(e));
+  onAuthStateChanged(auth,u=>{
+    unsubs.forEach(f=>f());unsubs=[];S.profile=null;S.weights=[];S.days={};$('pfOnb').innerHTML='';
+    if(!u){fb.uid=null;authed=false;done();return}
+    fb.uid=u.uid;fb.user=u;authed=true;loaded=false;route();
+    const t=setTimeout(()=>{if(!loaded)$('splashMsg').textContent='Mạng hơi chậm, đợi Bông chút nhé…'},10000);
+    const bad=e=>{clearTimeout(t);toast('Mất kết nối dữ liệu ('+(e.code||'lỗi')+'). Tải lại trang để thử lại.',false);if(!loaded)done()};
+    let got=0;const part=()=>{if(++got===2){clearTimeout(t);if(!loaded)done();else render()}else if(got>2)render()};
+    unsubs.push(onSnapshot(doc(db,'users',u.uid),s=>{S.profile=s.exists()?structuredClone(s.data()):null;part()},bad));
+    unsubs.push(onSnapshot(doc(db,'users',u.uid,'meta','weights'),s=>{S.weights=s.exists()?structuredClone(s.data().entries||[]):[];part()},bad));
+    unsubs.push(onSnapshot(query(collection(db,'users',u.uid,'days'),orderBy('d','desc'),limit(60)),qs=>{const o={};qs.docs.forEach(d=>{o[d.id]=structuredClone(d.data())});for(const k in S.days)if(!(k in o)&&k<addDays(today(),-59))o[k]=S.days[k];S.days=o;render()},bad));
+  });
+}
+function loginMsg(e){if(!e)return;const m={'auth/unauthorized-domain':'Tên miền này chưa được thêm vào Firebase (Authentication → Settings → Authorized domains).','auth/network-request-failed':'Mất mạng, thử lại nhé.','auth/popup-closed-by-user':''}[e.code];$('loginMsg').textContent=m===undefined?'Chưa đăng nhập được ('+(e.code||'lỗi')+').':m}
+$('loginBtn').addEventListener('click',async()=>{if(!fb)return;$('loginMsg').textContent='';const p=new GoogleAuthProvider();try{await signInWithPopup(fb.auth,p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){try{await signInWithRedirect(fb.auth,p)}catch(e2){loginMsg(e2)}}else loginMsg(e)}});
+$('logoutBtn').addEventListener('click',()=>{if(fb)signOut(fb.auth);location.hash=''});
+let delArm=0;
+$('delBtn').addEventListener('click',async()=>{const b=$('delBtn');if(!fb||!fb.uid)return;
+  if(Date.now()-delArm>5000){delArm=Date.now();b.textContent='Bấm lần nữa để xoá vĩnh viễn';return}
+  b.disabled=true;b.textContent='Đang xoá…';
+  try{const ds=await getDocs(collection(fb.db,'users',fb.uid,'days'));for(const d of ds.docs)await deleteDoc(d.ref);await deleteDoc(uref('meta','weights'));await deleteDoc(doc(fb.db,'users',fb.uid));toast('Đã xoá toàn bộ dữ liệu của bạn',false);location.hash=''}
+  catch(e){toast('Chưa xoá được, thử lại nhé',false)}finally{b.disabled=false;b.textContent='Xoá toàn bộ dữ liệu của tôi';delArm=0}});
+
+/* ---------- routing ---------- */
+const SCREENS=['home','menu','workout','stats','me'];
+function route(){
+  const needOnb=loaded&&!(S.profile&&S.profile.saved);
+  const h=location.hash.slice(1);
+  const cur=!loaded?'splash':!authed?'login':needOnb?'onb':(SCREENS.includes(h)?h:'home');
+  for(const id of ['splash','login','onb',...SCREENS])$(id).hidden=id!==cur;
+  $('tabs').hidden=['splash','login','onb'].includes(cur);
+  for(const a of $('tabs').querySelectorAll('a')){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(cur==='onb'&&!$('pfOnb').childElementCount)fillForm($('pfOnb'),false);
+  if(cur==='stats')requestAnimationFrame(drawW);
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ---------- profile form ---------- */
+const ACT=[['1.2','Ít vận động (ngồi nhiều)'],['1.375','Nhẹ (tập 1–3 buổi/tuần)'],['1.55','Vừa (tập 3–5 buổi/tuần)'],['1.725','Nhiều (tập 6–7 buổi/tuần)']];
+const PACE=[['0.25','0,25 kg/tuần (nhẹ nhàng)'],['0.5','0,5 kg/tuần (khuyên dùng)'],['0.75','0,75 kg/tuần (nhanh)']];
+const opt=(arr,v)=>arr.map(([a,b])=>'<option value="'+a+'"'+(String(v)===a?' selected':'')+'>'+b+'</option>').join('');
+function fillForm(f,edit){
+  const p=P(),w=curW()||'';
+  f.innerHTML='<label>Tên gọi<input name="name" maxlength="24" value="'+esc(p.name)+'" placeholder="Bông nên gọi bạn là gì?" autocomplete="nickname"></label>'+
+  '<div class="two"><label>Giới tính<select name="sex"><option value="f"'+(p.sex!=='m'?' selected':'')+'>Nữ</option><option value="m"'+(p.sex==='m'?' selected':'')+'>Nam</option></select></label><label>Tuổi<input name="age" type="number" inputmode="numeric" min="14" max="90" value="'+esc(S.profile&&S.profile.saved?p.age:'')+'" placeholder="25" required></label></div>'+
+  '<div class="two"><label>Chiều cao (cm)<input name="height" type="number" step="0.5" inputmode="decimal" value="'+esc(p.height)+'" placeholder="155" required></label><label>Cân hiện tại (kg)<input name="now" type="number" step="0.1" inputmode="decimal" value="'+esc(w)+'" placeholder="60" required></label></div>'+
+  (edit?'<label>Cân lúc bắt đầu (kg)<input name="start" type="number" step="0.1" inputmode="decimal" value="'+esc(p.startWeight)+'"></label>':'')+
+  '<label>Cân mục tiêu (kg)<input name="goal" type="number" step="0.1" inputmode="decimal" value="'+esc(p.goalWeight)+'" placeholder="50" required></label>'+
+  '<label>Mức vận động<select name="act">'+opt(ACT,p.activity)+'</select></label>'+
+  '<label>Tốc độ giảm<select name="pace">'+opt(PACE,p.pace)+'</select></label>'+
+  '<div class="prev" data-prev></div><button class="pri wide" type="submit">'+(edit?'Lưu thay đổi':'Bắt đầu hành trình ♡')+'</button>';
+  f.dataset.edit=edit?'1':'';previewForm(f);
+}
+function readForm(f){const g=n=>f.elements[n]?f.elements[n].value:'';return{name:g('name').trim().slice(0,24),sex:g('sex'),age:+g('age'),height:+g('height'),now:+g('now'),start:+g('start'),goal:+g('goal'),act:+g('act'),pace:+g('pace')}}
+function checkForm(v){const h=v.height/100;const lo=18.5*h*h,hi=22.9*h*h;
+  if(!(v.age>=14&&v.age<=90))return{err:'Nhập tuổi từ 14 đến 90.',lo,hi};
+  if(!(v.height>=120&&v.height<=220))return{err:'Nhập chiều cao từ 120 đến 220 cm.',lo,hi};
+  if(!(v.now>=30&&v.now<=250))return{err:'Nhập cân nặng hiện tại (kg).',lo,hi};
+  if(!(v.goal>=30&&v.goal<=250))return{err:'Nhập cân nặng mục tiêu (kg).',lo,hi};
+  if(v.goal<lo-0.05)return{err:'Mục tiêu '+kf(v.goal)+' kg thấp hơn mức cân khỏe mạnh với chiều cao '+v.height+' cm. Hãy chọn từ '+kf(Math.ceil(lo*10)/10)+' kg trở lên nhé.',lo,hi};
+  return{lo,hi}}
+function previewForm(f){const v=readForm(f),c=checkForm(v),box=f.querySelector('[data-prev]'),btn=f.querySelector('button[type=submit]');
+  if(!(v.height>=120)){box.innerHTML='<span>Nhập chiều cao và cân nặng, Bông sẽ tính khoảng cân khỏe mạnh và ngân sách calo cho bạn.</span>';btn.disabled=true;return}
+  const h=v.height/100;let s='<span>Cân khỏe mạnh với '+v.height+' cm: <b>'+kf(c.lo)+' – '+kf(c.hi)+' kg</b> (BMI 18,5–22,9)</span>';
+  if(v.now>=30)s+='<span>BMI hiện tại: <b>'+kf(v.now/(h*h))+'</b>'+(v.goal>=30?' → mục tiêu <b>'+kf(v.goal/(h*h))+'</b>':'')+'</span>';
+  if(!c.err){const pl=calc({sex:v.sex,age:v.age,height:v.height,activity:v.act,pace:v.pace,goalWeight:v.goal},v.now);const left=v.now-v.goal;
+    s+='<span>Ngân sách: <b>'+nf(pl.target)+' kcal/ngày</b>'+(left>0?' · cần giảm <b>'+kf(left)+' kg</b>, khoảng <b>'+Math.ceil(left/v.pace)+' tuần</b>':' · chế độ giữ cân')+'</span>'}
+  else s+='<span class="warn">'+esc(c.err)+'</span>';
+  box.innerHTML=s;btn.disabled=!!c.err}
+function submitForm(f){const v=readForm(f),c=checkForm(v);if(c.err){previewForm(f);return}const edit=!!f.dataset.edit,old=P();
+  S.profile=Object.assign({},S.profile||{},{name:v.name,sex:v.sex==='m'?'m':'f',age:v.age,height:v.height,goalWeight:v.goal,activity:v.act,pace:v.pace,startWeight:edit&&v.start>=30?v.start:(old.saved?old.startWeight:v.now),startDate:old.saved?old.startDate:today(),saved:true,xp:old.xp||0,outfit:old.outfit||'bow'});
+  const changed=Math.abs(v.now-curW())>=0.05||!S.weights.length;saveProfile();if(changed)setWeight(v.now,today());
+  toast(edit?'Đã lưu thay đổi':'Chào mừng '+(v.name||'bạn')+' ♡',false);if(!edit)location.hash='home';route()}
+for(const f of [$('pfOnb'),$('pfMe')]){f.addEventListener('input',()=>previewForm(f));f.addEventListener('submit',e=>{e.preventDefault();submitForm(f)})}
+$('dGoal').addEventListener('toggle',()=>{if($('dGoal').open)fillForm($('pfMe'),true)});
+
+/* ---------- AI ---------- */
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onloadend=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+const PROMPT=`Bạn là chuyên gia dinh dưỡng am hiểu món ăn Việt Nam (cơm tấm, phở, bún bò, bánh mì, xôi, gỏi cuốn, chè, trà sữa...) và món quốc tế.
+Nhiệm vụ: nhận diện từng món/thành phần trong bữa ăn và ước tính khẩu phần (gram) và năng lượng.
+Ước lượng khẩu phần dựa vào kích thước bát đĩa, đũa, muỗng, tay... trong ảnh. Tính cả dầu mỡ, nước sốt, nước dùng, đường. Nếu không chắc, chọn ước tính phổ biến nhất ở Việt Nam và ghi chú.
+Chỉ trả về JSON đúng dạng, không thêm chữ nào khác:
+{"meal_name":"tên ngắn cho cả bữa, tiếng Việt","items":[{"name":"tên món tiếng Việt","grams":số,"kcal":số,"protein":số gram,"carbs":số gram,"fat":số gram}],"confidence":"cao"|"vừa"|"thấp","note":"1 câu ngắn: điều chưa chắc chắn hoặc gợi ý nhẹ nhàng để bữa ăn nhẹ calo hơn"}
+Nếu ảnh không có đồ ăn, trả về {"items":[],"note":"lý do"}.`;
+const CAM=px('cam','#fff',30);
+$('camIco').innerHTML=CAM;
+async function analyze(blob,hint,thumb){
+  if(!fb||!fb.uid)return;
+  const used=dayOf(today()).ai||0;
+  if(used>=DAILY_AI_LIMIT){aiMsg('Hôm nay bạn đã dùng hết '+DAILY_AI_LIMIT+' lượt AI. Mai quay lại nhé, hoặc thêm món bằng tay bên dưới.');return}
+  busy(true);aiMsg('');
+  const input=PROMPT+(blob?'\nẢnh bữa ăn được đính kèm.':'\nKhông có ảnh, chỉ có mô tả.')+(hint?'\nMô tả của người dùng: "'+hint.slice(0,300)+'"':'');
+  try{
+    const parts=[input];if(blob)parts.push({inlineData:{data:await b64(blob),mimeType:'image/jpeg'}});
+    const res=await fb.model.generateContent(parts);
+    saveDay(today(),{ai:used+1});
+    const v=JSON.parse(res.response.text());
+    const items=(Array.isArray(v&&v.items)?v.items:[]).slice(0,15).map(i=>({n:String(i.name||'Món').slice(0,60),g:Math.max(0,Math.round(+i.grams||0)),kcal:Math.max(0,Math.round(+i.kcal||0)),p:Math.round(+i.protein||0),c:Math.round(+i.carbs||0),f:Math.round(+i.fat||0)}));
+    if(!items.length){aiMsg('AI không thấy món ăn nào. '+String(v&&v.note||'').slice(0,160));return}
+    draft={name:String(v.meal_name||items.map(i=>i.n).join(', ')).slice(0,80),items,mult:1,kind:autoKind(),thumb,conf:String(v.confidence||''),note:String(v.note||'').slice(0,240)};
+    renderDraft();$('review').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){
+    const s=String(e&&(e.message||e.code)||'');
+    if(/429|quota|exhausted/i.test(s))aiMsg('AI đang quá tải hoặc hết hạn mức, đợi một lát rồi thử lại nhé.');
+    else if(/403|permission|app.?check/i.test(s))aiMsg('AI từ chối yêu cầu (App Check hoặc quyền truy cập). Chủ app cần kiểm tra cấu hình theo README.');
+    else aiMsg('AI chưa phân tích được. Thử chụp rõ hơn hoặc gõ mô tả món ăn.');
+  }finally{busy(false)}
+}
+function busy(on){$('snapT').textContent=on?'Bông đang xem món…':'Chụp bữa ăn';$('snapS').textContent=on?'Thường mất 5–15 giây':'AI nhận diện món và tính calo';$('photo').disabled=on;$('photoLib').disabled=on;$('camIco').innerHTML=on?'<span class="spin"></span>':CAM}
+function aiMsg(t){$('aiNote').hidden=!t;$('aiNote').textContent=t}
+const KINDS=['Sáng','Trưa','Phụ','Tối'];
+function autoKind(){const h=new Date().getHours();return h<10?'Sáng':h<14?'Trưa':h>=17&&h<21?'Tối':'Phụ'}
+const MULTS=[[.5,'½'],[.75,'¾'],[1,'1 phần'],[1.5,'1½'],[2,'2']];
+const draftTotal=()=>draft.items.reduce((a,i)=>a+(+i.kcal||0),0)*draft.mult;
+function renderDraft(){
+  const r=$('review');if(!draft){r.hidden=true;r.innerHTML='';return}
+  const img=draft.thumb&&draft.thumb.startsWith('data:image/jpeg')?'<img alt="" src="'+draft.thumb+'">':'';
+  r.hidden=false;
+  r.innerHTML='<div class="rv-head">'+img+'<div style="flex:1"><input id="dName" value="'+esc(draft.name)+'" aria-label="Tên bữa ăn"><p class="small mute" style="margin:4px 0 0">Độ tin cậy: '+esc(draft.conf||'?')+(draft.note?' · '+esc(draft.note):'')+'</p></div></div>'+
+  '<div class="items"><div class="it small mute"><span>Món</span><span>gram</span><span>kcal</span><span></span></div>'+draft.items.map((i,ix)=>'<div class="it"><input data-ix="'+ix+'" data-f="n" value="'+esc(i.n)+'" aria-label="Tên món"><input data-ix="'+ix+'" data-f="g" type="number" value="'+esc(i.g)+'" aria-label="Gram"><input data-ix="'+ix+'" data-f="kcal" type="number" value="'+esc(i.kcal)+'" aria-label="kcal"><button type="button" class="icon" data-del="'+ix+'" aria-label="Bỏ món" style="width:40px;min-height:40px">×</button></div>').join('')+'</div>'+
+  '<div class="chips" role="group" aria-label="Khẩu phần">'+MULTS.map(([m,l])=>'<button type="button" data-m="'+m+'" aria-pressed="'+(draft.mult===m)+'">'+l+'</button>').join('')+'</div>'+
+  '<div class="chips" role="group" aria-label="Bữa" style="margin-top:8px">'+KINDS.map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(draft.kind===k)+'">'+k+'</button>').join('')+'</div>'+
+  '<div class="row" style="margin-top:14px"><b class="num" style="font-size:28px" id="dTot">'+nf(draftTotal())+' kcal</b><span style="display:flex;gap:8px"><button type="button" id="dCancel">Huỷ</button><button type="button" class="pri" id="dSave">Lưu bữa ăn</button></span></div>';
+}
+$('review').addEventListener('input',e=>{const t=e.target;if(t.id==='dName'){draft.name=t.value;return}const ix=t.dataset.ix;if(ix==null)return;const f=t.dataset.f,it=draft.items[ix];if(f==='n'){it.n=t.value;return}
+  const val=Math.max(0,+t.value||0);if(f==='g'&&it.g>0){const r=val/it.g;it.kcal=Math.round(it.kcal*r);it.p=Math.round(it.p*r);it.c=Math.round(it.c*r);it.f=Math.round(it.f*r);it.g=val;const k=$('review').querySelector('[data-ix="'+ix+'"][data-f="kcal"]');if(k)k.value=it.kcal}else it[f]=val;
+  $('dTot').textContent=nf(draftTotal())+' kcal'});
+$('review').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del!=null){draft.items.splice(+b.dataset.del,1);if(!draft.items.length)draft=null;renderDraft()}
+  else if(b.dataset.m){draft.mult=+b.dataset.m;renderDraft()}
+  else if(b.dataset.k){draft.kind=b.dataset.k;renderDraft()}
+  else if(b.id==='dCancel'){draft=null;renderDraft()}
+  else if(b.id==='dSave'){const m=draft.mult;const meal={id:Date.now().toString(36),t:new Date().toTimeString().slice(0,5),kind:draft.kind,name:draft.name||'Bữa ăn',thumb:draft.thumb||'',items:draft.items.map(i=>({n:i.n,g:Math.round(i.g*m),kcal:Math.round(i.kcal*m),p:Math.round(i.p*m),c:Math.round(i.c*m),f:Math.round(i.f*m)}))};
+    saveDay(view,{meals:[...dayOf(view).meals,meal]});draft=null;renderDraft();toast('Đã lưu '+nf(sumMeals([meal]).k)+' kcal',false)}});
+async function onPhoto(e){const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(location.hash!=='#menu'){view=today();location.hash='menu'}
+  try{const big=await shrink(f,1280);const th=await shrink(f,160);const blob=await new Promise(r=>big.toBlob(r,'image/jpeg',.85));analyze(blob,$('txt').value.trim(),th.toDataURL('image/jpeg',.7))}
+  catch(err){aiMsg('Không đọc được ảnh này. Thử chụp lại hoặc chọn ảnh JPG/PNG.')}}
+$('photo').addEventListener('change',onPhoto);$('photoLib').addEventListener('change',onPhoto);
+$('txtForm').addEventListener('submit',e=>{e.preventDefault();const t=$('txt').value.trim();if(!t)return;analyze(null,t,'');$('txt').value=''});
+$('manForm').addEventListener('submit',e=>{e.preventDefault();const n=$('manName').value.trim(),k=Math.round(+$('manK').value);if(!n||!(k>0))return;
+  saveDay(view,{meals:[...dayOf(view).meals,{id:Date.now().toString(36),t:new Date().toTimeString().slice(0,5),kind:autoKind(),name:n.slice(0,60),thumb:'',items:[{n:n.slice(0,60),g:0,kcal:k,p:0,c:0,f:0}]}]});$('manName').value='';$('manK').value=''});
+$('meals').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const ms=dayOf(view).meals;const ix=ms.findIndex(m=>m.id===b.dataset.rm);if(ix<0)return;lastDel={k:view,m:ms[ix],ix};saveDay(view,{meals:ms.filter((_,i)=>i!==ix)});toast('Đã xoá “'+ms[ix].name+'”',true)});
+$('water').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const n=+b.dataset.w,cur=dayOf(view).water||0;saveDay(view,{water:cur===n?n-1:n})});
+let tt;function toast(t,undo){const el=$('toast');el.className='toast';$('toastT').textContent=t;$('toastB').hidden=!undo;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},4500)}
+$('toastB').addEventListener('click',()=>{if(!lastDel)return;const ms=[...dayOf(lastDel.k).meals];ms.splice(lastDel.ix,0,lastDel.m);saveDay(lastDel.k,{meals:ms});lastDel=null;$('toast').hidden=true});
+$('prev').addEventListener('click',()=>{view=addDays(view,-1);fetchDay();render()});
+$('next').addEventListener('click',()=>{if(view<today())view=addDays(view,1);render()});
+function fetchDay(){if(fb&&fb.uid&&!S.days[view]){const k=view;getDoc(uref('days',k)).then(s=>{if(s.exists()&&!S.days[k]){S.days[k]=structuredClone(s.data());render()}}).catch(()=>{})}}
+$('quests').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)claim(b.dataset.q)});
+$('wardrobe').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;S.profile=Object.assign({},S.profile,{outfit:b.dataset.o});saveProfile()});
+
+/* ---------- weight ---------- */
+$('wForm').addEventListener('submit',e=>{e.preventDefault();const kg=Math.round(+$('wIn').value*10)/10;if(!(kg>=30&&kg<=250))return;$('wIn').value='';setWeight(kg,today());toast('Đã lưu '+kf(kg)+' kg · nhận XP ở Nhiệm vụ nhé',false)});
+$('rangeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;range=b.dataset.r==='all'?'all':+b.dataset.r;for(const x of $('rangeSeg').children)x.setAttribute('aria-pressed',String(x===b));render()});
+const wsvg=$('wsvg');
+function drawW(){
+  const W=wsvg.clientWidth,H=wsvg.clientHeight;if(!W||!H)return;const p=P();const t0=today();
+  let pts=sortedW();if(range!=='all')pts=pts.filter(x=>x.d>=addDays(t0,-(range-1)));
+  const start=range==='all'?(pts.length&&pts[0].d<p.startDate?pts[0].d:p.startDate):addDays(t0,-(range-1));
+  const end=range==='all'?addDays(t0,14):t0;
+  const t=k=>(parse(k)-parse(start))/864e5,span=Math.max(1,t(end));
+  const planAt=k=>Math.max(p.goalWeight,p.startWeight-p.pace*((parse(k)-parse(p.startDate))/864e5)/7);
+  const ys=pts.map(x=>x.kg);if(!ys.length)ys.push(curW());ys.push(planAt(start),planAt(end));
+  const y0=Math.floor(Math.min(...ys)-1),y1=Math.ceil(Math.max(...ys)+1);
+  const L=34,R=18,T=32,B=26,X=k=>L+(W-L-R)*t(k)/span,Y=v=>T+(H-T-B)*(y1-v)/(y1-y0);
+  let s='';const step=Math.max(1,Math.ceil((y1-y0)/4));
+  for(let v=y0;v<=y1;v+=step)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--edge)" stroke-dasharray="2 3"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  if(range===7){for(let i=0;i<7;i++){const k=addDays(start,i);s+='<text x="'+X(k)+'" y="'+(H-6)+'" text-anchor="middle">'+DAYN[parse(k).getDay()]+'</text>'}}
+  else{const n=W<420?3:4;for(let i=0;i<=n;i++){const k=addDays(start,Math.round(span*i/n));const d=parse(k);s+='<text x="'+X(k)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':i===n?'end':'middle')+'">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'}}
+  const ps=start<p.startDate?p.startDate:start;
+  if(ps<=end)s+='<line x1="'+X(ps)+'" y1="'+Y(planAt(ps))+'" x2="'+X(end)+'" y2="'+Y(planAt(end))+'" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="6 6"/>';
+  if(pts.length){const d=pts.map((x,i)=>(i?'L':'M')+X(x.d).toFixed(1)+' '+Y(x.kg).toFixed(1)).join(' ');const r=pts.length>40?2.5:5;
+    s+='<path d="'+d+'" fill="none" stroke="var(--denim)" stroke-width="3" stroke-linejoin="round"/>'+pts.map(x=>'<rect x="'+(X(x.d)-r)+'" y="'+(Y(x.kg)-r)+'" width="'+2*r+'" height="'+2*r+'" fill="var(--win)" stroke="var(--denim)" stroke-width="2.5"/>').join('');
+    const lp=pts[pts.length-1],lab=kf(lp.kg)+' kg',bw=lab.length*8+18,bx=Math.min(W-R-bw,Math.max(L,X(lp.d)-bw/2)),by=Math.max(2,Y(lp.kg)-38);
+    s+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="26" rx="8" fill="var(--win)" stroke="var(--denim2)" stroke-width="2"/><text x="'+(bx+bw/2)+'" y="'+(by+18)+'" text-anchor="middle" style="fill:var(--ink);font-weight:700">'+lab+'</text>'}
+  else s+='<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle">Chưa có lần cân nào trong khoảng này</text>';
+  wsvg.innerHTML=s;
+}
+const roW=new ResizeObserver(drawW);roW.observe(wsvg);
+
+/* ---------- workout ---------- */
+const EX=[{n:'Đi bộ nhanh',sec:1800,met:4.3,d:'30 phút · nhẹ nhàng cho khớp'},{n:'Cardio nhẹ tại chỗ',sec:900,met:5,d:'15 phút'},{n:'Plank bụng',sec:180,met:3.8,d:'3 hiệp × 30 giây, nghỉ 30 giây'},{n:'Squat',sec:300,met:5,d:'3 hiệp × 15 lần'},{n:'Yoga / giãn cơ',sec:900,met:2.5,d:'15 phút, tốt trước khi ngủ'},{n:'Nhảy dây',sec:600,met:8.8,d:'10 phút · đốt nhiều calo'}];
+const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+$('exList').innerHTML=EX.map((x,i)=>'<div class="card ex"><span class="mini"><svg class="bun" viewBox="0 0 120 110" width="56"><use href="#bun"/><use href="#o-band"/></svg></span><div><b>'+x.n+'</b><span class="small mute">'+x.d+'</span></div><button class="play pri" data-ex="'+i+'" aria-label="Bắt đầu '+x.n+'">▶</button></div>').join('');
+$('exList').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const ex=EX[+b.dataset.ex];timer={n:ex.n,met:ex.met,total:ex.sec,left:ex.sec,end:Date.now()+ex.sec*1000,run:true};clearInterval(tid);tid=setInterval(tick,500);tick();$('timer').scrollIntoView({behavior:'smooth',block:'center'})});
+function tick(){if(!timer)return;if(timer.run)timer.left=Math.max(0,Math.round((timer.end-Date.now())/1000));renderTimer();if(timer.left===0)finishEx()}
+function renderTimer(){const el=$('timer');if(!timer){el.hidden=true;return}el.hidden=false;
+  if(el.dataset.n!==timer.n){el.dataset.n=timer.n;el.innerHTML='<b id="tN"></b><div class="clock pix" id="tC"></div><div class="xpbar" style="margin:0 0 12px"><i id="tB" style="--c:var(--sun)"></i></div><div class="row" style="justify-content:center"><button type="button" id="tP"></button><button type="button" class="pri" id="tD">Xong</button><button type="button" id="tX">Huỷ</button></div>';$('tN').textContent=timer.n}
+  $('tC').textContent=mm(timer.left);$('tB').style.width=(100-timer.left/timer.total*100)+'%';$('tP').textContent=timer.run?'Tạm dừng':'Tiếp tục'}
+$('timer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!timer)return;
+  if(b.id==='tP'){if(timer.run)timer.run=false;else{timer.end=Date.now()+timer.left*1000;timer.run=true}renderTimer()}
+  else if(b.id==='tD')finishEx();else if(b.id==='tX'){timer=null;clearInterval(tid);$('timer').dataset.n='';renderTimer()}});
+function logEx(n,min,met){const w={id:Date.now().toString(36),n:n.slice(0,40),min,kcal:Math.round(met*3.5*curW()/200*min)};saveDay(today(),{workouts:[...dayOf(today()).workouts,w]});toast('Đã ghi '+min+' phút '+w.n,false)}
+function finishEx(){const el=timer.total-timer.left;const min=Math.max(1,Math.round(el/60));const x=timer;timer=null;clearInterval(tid);$('timer').dataset.n='';renderTimer();logEx(x.n,min,x.met)}
+$('exForm').addEventListener('submit',e=>{e.preventDefault();const n=$('exName').value.trim(),m=Math.round(+$('exMin').value);if(!n||!(m>0&&m<=600))return;logEx(n,m,4.5);$('exName').value='';$('exMin').value=''});
+$('exDone').addEventListener('click',e=>{const b=e.target.closest('[data-wx]');if(!b)return;const k=today();saveDay(k,{workouts:dayOf(k).workouts.filter(w=>w.id!==b.dataset.wx)})});
+
+/* ---------- render ---------- */
+const BOWL='<svg width="30" height="30" viewBox="0 0 32 32"><path d="M4 15h24a12 10 0 0 1-24 0z" fill="var(--sun)" stroke="#4a3a55" stroke-width="2"/><path d="M9 12c2-3 5-3 7 0M15 11c2-3 5-3 7 0" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/></svg>';
+function cheer(){const p=P(),t=dayOf(today()),k=sumMeals(t.meals).k,pl=plan(),lost=p.startWeight-curW();
+  const ready=QUESTS.filter(qd=>{const[a,b]=qd.p(t);return a>=b&&!t.quests.includes(qd.id)}).length;
+  if(ready)return 'Có '+ready+' nhiệm vụ xong rồi, bấm nhận XP đi nè ♡';
+  if(!t.meals.length)return 'Chụp bữa đầu tiên hôm nay cho Bông xem nhé ♡';
+  if(k>pl.target)return 'Hơi quá chút xíu thôi, mai mình cân bằng lại nha ♡';
+  if(lost>=0.5)return 'Đã giảm '+kf(lost)+' kg rồi đó, giỏi quá!';
+  return 'Cố lên nhé! Bông luôn ở đây nè ♡'}
+function render(){
+  if(!loaded)return;
+  const p=P(),pl=plan(),t0=today(),w=curW(),h=p.height/100,xp=Math.max(0,p.xp||0),lv=lvOf(xp);
+  const of=OUTFITS.find(o=>o.id===p.outfit&&o.lv<=lv)||OUTFITS[1];$('wear').innerHTML='<use href="#o-'+of.id+'"/>';
+  // home
+  $('hName').textContent=(p.name||'bạn')+' ♡';
+  $('hLv').textContent='LV.'+lv;$('hXp').style.width=(xp%LV_XP)/LV_XP*100+'%';$('hXpT').textContent=(xp%LV_XP)+'/'+LV_XP+' XP';
+  $('hW').innerHTML=kf(w)+'<small>kg</small>';$('hG').innerHTML=kf(p.goalWeight)+'<small>kg</small>';
+  const lost=p.startWeight-w;$('hChip').textContent=lost>=0.05?'↓ '+kf(lost)+' kg':lost<=-0.05?'↑ '+kf(-lost)+' kg':'mới bắt đầu';
+  $('hLeft').textContent=w>p.goalWeight?'còn '+kf(w-p.goalWeight)+' kg':'đã đạt mục tiêu ✨';
+  const td=dayOf(t0);let qDone=0;
+  $('quests').innerHTML=QUESTS.map(qd=>{const[a,b]=qd.p(td),fin=a>=b,cl=td.quests.includes(qd.id);if(cl)qDone++;
+    const sub=qd.hint?qd.hint(td):(b>1?a+'/'+b:fin?'xong':'chưa');
+    return '<div class="quest"><span class="qi">'+px(qd.ic,qd.c,18)+'</span><div><b>'+qd.n+'</b><span class="small mute">'+esc(sub)+'</span><div class="pbar"><i style="width:'+(a/b*100)+'%;background:'+qd.c+'"></i></div></div>'+
+    (cl?'<span class="claimed pix">'+px('check','var(--mint)',14)+' +'+qd.xp+'</span>':'<button class="'+(fin?'gold':'')+' pix" data-q="'+qd.id+'"'+(fin?'':' disabled')+' aria-label="Nhận '+qd.xp+' XP">+'+qd.xp+' XP</button>')+'</div>'}).join('');
+  $('qSum').textContent=qDone+'/'+QUESTS.length;
+  const dow=(new Date().getDay()+6)%7,mon=addDays(t0,-dow);let nOk=0;
+  $('hWeek').innerHTML=[...Array(7)].map((_,i)=>{const k=addDays(mon,i),d=dayOf(k),ok=k<=t0&&(d.meals.length||d.workouts.length||S.weights.some(x=>x.d===k));if(ok)nOk++;
+    return '<div><div class="dot'+(ok?' ok':'')+(k===t0?' today':'')+'">'+(ok?px('check','#fff',16):'')+'</div>'+['T2','T3','T4','T5','T6','T7','CN'][i]+'</div>'}).join('');
+  $('hWeekN').textContent=nOk+' / 7 ngày';
+  $('hCheer').textContent=cheer();
+  // menu
+  $('dateLbl').textContent=view===t0?'Hôm nay':view===addDays(t0,-1)?'Hôm qua':fmtD(view);$('next').disabled=view>=t0;
+  const dv=dayOf(view),su=sumMeals(dv.meals),ratio=su.k/pl.target;
+  $('mK').textContent=nf(su.k);$('mKT').textContent='/ '+nf(pl.target)+' kcal · '+(su.k<=pl.target?'còn '+nf(pl.target-su.k):'vượt '+nf(su.k-pl.target));
+  $('mPct').textContent=Math.round(ratio*100)+'%';const arc=$('arc');arc.setAttribute('stroke-dasharray',(Math.min(1,ratio)*301.6).toFixed(1)+' 302');arc.setAttribute('stroke',ratio>1?'var(--coral)':ratio>.9?'var(--sun)':'var(--denim)');
+  $('macros').innerHTML=[['Đạm',su.p,pl.protein,'var(--pink)'],['Tinh bột',su.c,pl.carb,'var(--sun)'],['Béo',su.f,pl.fat,'var(--mint)']].map(([n,v,g,c])=>'<div>'+n+'<b>'+nf(v)+'/'+g+'g</b><div class="pbar" style="height:9px"><i style="width:'+Math.min(100,v/Math.max(1,g)*100)+'%;background:'+c+'"></i></div></div>').join('');
+  $('meals').innerHTML=dv.meals.length?[...dv.meals].sort((a,b)=>a.t<b.t?-1:1).map(m=>{const th=m.thumb&&String(m.thumb).startsWith('data:image/jpeg')?'<img class="th" alt="" src="'+m.thumb+'">':'<span class="th">'+BOWL+'</span>';
+    return '<div class="card meal">'+th+'<div><b>Bữa '+esc(String(m.kind||'').toLowerCase())+' · '+esc(m.name)+'</b><p>'+esc(m.t)+' · '+esc(m.items.map(i=>i.n).join(', '))+'</p></div><div class="k">'+nf(sumMeals([m]).k)+' kcal<button data-rm="'+esc(m.id)+'" aria-label="Xoá '+esc(m.name)+'">Xoá</button></div></div>'}).join(''):'<div class="card empty">Chưa có bữa nào '+(view===t0?'hôm nay':'ngày này')+'. Chụp ảnh hoặc gõ mô tả món ăn ở trên nhé.</div>';
+  const wt=dv.water||0;$('wtN').textContent=wt+' / 8 ly';
+  $('water').innerHTML=[...Array(8)].map((_,i)=>'<button data-w="'+(i+1)+'" aria-label="'+(i+1)+' ly nước" aria-pressed="'+(i<wt)+'">'+px('drop',i<wt?'var(--denim)':'var(--edge)',22)+'</button>').join('');
+  // workout
+  const wo=td.workouts;
+  $('exDone').innerHTML=wo.length?wo.map(x=>'<div class="row"><span><b>'+esc(x.n)+'</b> <span class="mute small">'+esc(x.min)+' phút · ~'+nf(x.kcal)+' kcal</span></span><button data-wx="'+esc(x.id)+'" style="min-height:32px;padding:0 10px;font-size:12px">Xoá</button></div>').join(''):'<span class="mute small">Chưa có buổi tập nào. Bấm ▶ để bắt đầu một bài.</span>';
+  // stats
+  const n=range==='all'?60:range;const ks=[...Array(n)].map((_,i)=>addDays(t0,-(n-1-i)));
+  const logged=ks.filter(k=>dayOf(k).meals.length);const kAvg=logged.length?logged.reduce((a,k)=>a+sumMeals(dayOf(k).meals).k,0)/logged.length:0;
+  const exMin=ks.reduce((a,k)=>a+exMinOf(dayOf(k)),0);const wDays=ks.filter(k=>S.days[k]);const wAvg=wDays.length?wDays.reduce((a,k)=>a+(dayOf(k).water||0),0)/wDays.length:0;
+  $('tiles').innerHTML=[['flame','var(--coral)','Calo TB',nf(kAvg),'kcal/ngày'],['dumb','var(--mint)','Vận động',nf(exMin),'phút'],['drop','var(--denim)','Nước TB',kf(wAvg),'ly/ngày']].map(([ic,c,a,b,u])=>'<div class="card">'+px(ic,c,20)+'<span>'+a+'</span><b>'+b+'</b><span>'+u+'</span></div>').join('');
+  const rows=ks.slice(-Math.min(n,30)),mx=Math.max(pl.target*1.35,...rows.map(k=>sumMeals(dayOf(k).meals).k));
+  $('days').innerHTML=rows.map(k=>{const v=sumMeals(dayOf(k).meals).k;return '<div class="day"><span>'+fmtD(k)+'</span><div class="track"><i class="'+(v>pl.target?'over':'')+'" style="width:calc('+(v/mx*100)+'% - 4px)"></i><u style="left:'+(pl.target/mx*100)+'%"></u></div><b>'+(v?nf(v):'–')+'</b></div>'}).join('');
+  $('sTitle').textContent=range===7?'Cân nặng tuần này (kg)':range===30?'Cân nặng 30 ngày (kg)':'Toàn bộ hành trình (kg)';
+  $('sCheer').textContent=lost>=0.05?'Bạn đã giảm '+kf(lost)+' kg, đang làm tốt lắm đó! ♡':'Mỗi ngày ghi lại là một bước tiến ♡';
+  if(!$('stats').hidden)drawW();
+  // me
+  $('meName').textContent=p.name||'Bạn';$('meSub').textContent=p.height+' cm · '+kf(w)+' kg · BMI '+kf(w/(h*h))+' · mục tiêu '+kf(p.goalWeight)+' kg';
+  $('lvN').textContent='LV.'+lv;$('lvXp').textContent=(xp%LV_XP)+'/'+LV_XP+' XP';$('lvBar').style.width=(xp%LV_XP)/LV_XP*100+'%';
+  const nx=OUTFITS.find(o=>o.lv>lv);$('lvNext').textContent=nx?'Lv.'+nx.lv+' mở khóa '+nx.n:'Đã mở khóa tất cả ✨';
+  $('wardrobe').innerHTML=OUTFITS.map(o=>{const lk=o.lv>lv;return '<button data-o="'+o.id+'" class="'+(lk?'lock':'')+'" aria-pressed="'+(of.id===o.id)+'"'+(lk?' disabled':'')+'><svg class="bun" viewBox="0 0 120 110"><use href="#bun"/><use href="#o-'+o.id+'"/></svg>'+(lk?px('lock','var(--mute)',12)+' Lv.'+o.lv:esc(o.n))+'</button>'}).join('');
+  $('calcBox').innerHTML='BMR (Mifflin-St Jeor) với '+kf(w)+' kg: <b>'+nf(pl.bmr)+'</b> × hệ số vận động '+String(p.activity).replace('.',',')+' = <b>'+nf(pl.tdee)+'</b> kcal tiêu hao/ngày'+(pl.def?' − '+nf(pl.def)+' kcal thâm hụt ('+String(p.pace).replace('.',',')+' kg/tuần)':'')+' = <b>'+nf(pl.target)+' kcal</b>'+(pl.raw<pl.floor?' (đã nâng lên mức sàn '+nf(pl.floor)+' kcal để an toàn)':'')+'.<br>Ngân sách tự giảm dần khi bạn nhẹ cân hơn. Calo đốt khi tập không cộng vào ngân sách. AI ước tính calo từ ảnh có sai số khoảng 15–25%, hãy xem là con số tham khảo. Nếu có bệnh nền, nên hỏi ý kiến bác sĩ.';
+}
+route();
+boot();
+}
+</script>
+</body>
+</html>
