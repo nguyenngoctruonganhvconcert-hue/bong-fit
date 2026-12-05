@@ -15,6 +15,10 @@ export const firebaseConfig = {
 // Site key reCAPTCHA Enterprise dùng cho App Check (bắt buộc để gọi Gemini qua Firebase AI Logic).
 export const RECAPTCHA_KEY = "6LfBrD8uAAAAAKk5__Dqosey743Qm4nLkLjG6al7";
 
+// OAuth Web client ID (Google Cloud → APIs & Services → Credentials → "Web client (auto created by Google Service)").
+// Dùng cho nút đăng nhập Google chạy trên điện thoại. Nhớ thêm domain github.io vào "Authorized JavaScript origins" của client này.
+export const GOOGLE_CLIENT_ID = "1063512786931-6b32gt2pr27hseir66b0l006ved9pb8n.apps.googleusercontent.com";
+
 // Model Gemini dùng để đọc ảnh. Xem danh sách model hiện có trong tài liệu Firebase AI Logic.
 export const GEMINI_MODEL = "gemini-3.8-flash";
 
