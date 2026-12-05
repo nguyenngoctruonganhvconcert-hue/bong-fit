@@ -1,0 +1,14 @@
+rules_version = '2';
+// Mỗi người chỉ đọc và ghi được dữ liệu của chính mình trong users/{uid}.
+// Mọi đường dẫn khác đều bị chặn.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /{rest=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
